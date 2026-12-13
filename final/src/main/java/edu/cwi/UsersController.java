@@ -11,7 +11,6 @@ public class UsersController {
 
         User user = ctx.bodyAsClass(User.class);
         String hashedPassword = BCrypt.hashpw(user.getPassword(), BCrypt.gensalt());
-
         user.setPassword(hashedPassword);
 
         try (SqlSession session = MyBatisConfig.getSqlSessionFactory().openSession()) {

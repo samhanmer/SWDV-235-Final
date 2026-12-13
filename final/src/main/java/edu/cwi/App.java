@@ -15,7 +15,6 @@ public class App {
 
             config.staticFiles.add("/public", Location.CLASSPATH);
             config.fileRenderer(new JavalinJte());
-
             config.routes.apiBuilder(() -> {
 
                 path("/register", () -> {
